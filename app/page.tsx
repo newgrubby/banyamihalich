@@ -12,6 +12,7 @@ import Reveal from '@/components/Reveal';
 import Schedule from '@/components/Schedule';
 import Services from '@/components/Services';
 import SmoothScroll from '@/components/SmoothScroll';
+import SteamSchedule from '@/components/SteamSchedule';
 
 export default function HomePage() {
   return (
@@ -26,6 +27,7 @@ export default function HomePage() {
         <Hero />
         <InfoBar />
         <Schedule />
+        <SteamSchedule />
         <Services />
         <Gallery />
         <About />
