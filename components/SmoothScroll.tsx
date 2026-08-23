@@ -15,7 +15,8 @@ export default function SmoothScroll() {
     gsap.registerPlugin(ScrollTrigger);
     document.documentElement.classList.remove('no-js');
 
-    if (prefersReducedMotion()) {
+    const mobile = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+    if (prefersReducedMotion() || mobile) {
       ScrollTrigger.refresh();
       return;
     }

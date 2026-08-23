@@ -164,3 +164,13 @@
     transition: none;
   }
 }
+@media (max-width: 520px) {
+  .panel { display: flex; flex-direction: column; border-inline: 0; box-shadow: none; }
+  .media { order: -1; aspect-ratio: 4 / 5; }
+  .image { object-position: 52% 43%; }
+  .imageShade { background: linear-gradient(180deg, rgba(8, 6, 5, 0.08), transparent 45%, rgba(8, 6, 5, 0.72)); }
+  .content { margin-top: -54px; padding: 26px 20px 34px; background: linear-gradient(180deg, transparent, rgba(16, 11, 9, 0.98) 36px); }
+  .title { position: relative; font-size: clamp(40px, 12vw, 52px); }
+  .text { line-height: 1.62; }
+  .note { font-size: 17px; }
+}

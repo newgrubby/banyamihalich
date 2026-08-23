@@ -370,3 +370,24 @@ address {
     padding-bottom: 68px;
   }
 }
+/* Mobile editorial flow. Desktop DOM and styles remain untouched. */
+@media (max-width: 520px) {
+  :root { --gutter: 20px; }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  main { display: flex; flex-direction: column; }
+  main > #top { order: 1; }
+  main > #quick-status { order: 2; }
+  main > #schedule { order: 3; }
+  main > #steam-schedule { order: 4; }
+  main > #services { order: 5; }
+  main > #gallery { order: 6; }
+  main > #prices { order: 7; }
+  main > #about { order: 8; }
+  main > #contacts { order: 9; }
+  .section { padding-block: 72px; }
+  .sectionEyebrow { margin-bottom: 10px; font-size: 9px; letter-spacing: 0.3em; }
+  .sectionTitle { font-size: clamp(29px, 9vw, 38px); line-height: 1.06; letter-spacing: 0.025em; text-align: left; }
+  .ornament { justify-content: flex-start; width: 96px; margin: 16px 0 0; }
+  .btn { min-height: 54px; padding-inline: 20px; }
+  [data-reveal] { will-change: auto; }
+}

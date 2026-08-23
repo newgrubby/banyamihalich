@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { kindLabel, schedule } from '@/lib/content';
 import { useBanyaDay } from '@/lib/useBanyaDay';
 import styles from './Schedule.module.css';
@@ -7,6 +8,13 @@ import styles from './Schedule.module.css';
 export default function Schedule() {
   const now = useBanyaDay();
   const todayWeekday = now?.day.weekday ?? null;
+  const [selectedWeekday, setSelectedWeekday] = useState<number>(1);
+  const selectedDay = schedule.find((day) => day.weekday === selectedWeekday) ?? schedule[0];
+
+  useEffect(() => {
+    if (todayWeekday !== null) setSelectedWeekday(todayWeekday);
+  }, [todayWeekday]);
+
 
   return (
     <section className="section" id="schedule" aria-labelledby="schedule-title">
@@ -24,6 +32,38 @@ export default function Schedule() {
         </header>
 
         <ol className={styles.grid} data-reveal>
+        <div className={styles.mobileSchedule} data-reveal>
+          <article className={styles.mobileToday} aria-live="polite">
+            <span className={styles.mobileKicker}>
+              {selectedWeekday === todayWeekday ? 'Сегодня' : selectedDay.full}
+            </span>
+            <h3>{kindLabel[selectedDay.kind]}</h3>
+            <p className={styles.mobileHours}>
+              {selectedDay.openHour === null ? 'Закрыто' : selectedDay.hours}
+            </p>
+            {selectedWeekday === todayWeekday && now && (
+              <p className={styles.mobileStatus}>{now.status}</p>
+            )}
+          </article>
+
+          <div className={styles.daySelector} role="tablist" aria-label="Выберите день недели">
+            {schedule.map((day) => (
+              <button
+                key={day.weekday}
+                type="button"
+                role="tab"
+                aria-selected={selectedWeekday === day.weekday}
+                className={styles.dayPill}
+                data-active={selectedWeekday === day.weekday || undefined}
+                onClick={() => setSelectedWeekday(day.weekday)}
+              >
+                <span>{day.short}</span>
+                {day.weekday === todayWeekday && <small>сегодня</small>}
+              </button>
+            ))}
+          </div>
+        </div>
+
           {schedule.map((day) => {
             const isToday = todayWeekday === day.weekday;
             const closed = day.openHour === null;

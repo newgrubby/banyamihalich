@@ -206,7 +206,8 @@ export default function Steam({ sectionRef, sourceRef }: SteamProps) {
   const [mode, setMode] = useState<'gl' | 'fallback' | null>(null);
 
   useEffect(() => {
-    setMode(detectWebGL() ? 'gl' : 'fallback');
+    const mobile = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+    setMode(mobile ? null : detectWebGL() ? 'gl' : 'fallback');
   }, []);
 
   useEffect(() => {

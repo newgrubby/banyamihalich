@@ -10,7 +10,7 @@ export default function InfoBar() {
   const [full, reduced] = prices.items;
 
   return (
-    <div className={`shell ${styles.wrap}`}>
+    <div className={`shell ${styles.wrap}`} id="quick-status">
       <div className={styles.panel} data-reveal>
         <div className={`${styles.cell} ${styles.today}`}>
           <CalendarIcon className={styles.icon} />

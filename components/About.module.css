@@ -136,3 +136,14 @@
     grid-template-columns: 1fr;
   }
 }
+@media (max-width: 520px) {
+  .section { border-block: 0; }
+  .title { font-size: clamp(38px, 11vw, 50px); line-height: 0.98; }
+  .lead { font-family: var(--font-serif); font-size: 18px; line-height: 1.58; }
+  .points { display: block; margin-top: 40px; border: 0; background: none; }
+  .point { padding: 24px 0; border-top: 1px solid var(--c-line); background: none; }
+  .point:last-child { border-bottom: 1px solid var(--c-line); }
+  .pointTitle { font-size: 22px; }
+  .pointText { font-size: 14px; }
+  .quote { margin-top: 34px; text-align: left; font-size: 26px; line-height: 1.3; }
+}

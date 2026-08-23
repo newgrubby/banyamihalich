@@ -150,3 +150,13 @@
     max-width: none;
   }
 }
+@media (max-width: 520px) {
+  .grid { display: flex; gap: 14px; margin: 34px calc(var(--gutter) * -1) 0; padding: 0 var(--gutter) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .grid::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 84vw; flex-direction: column; scroll-snap-align: center; border-color: rgba(184, 118, 58, 0.24); }
+  .media { flex: none; aspect-ratio: 4 / 3; }
+  .mediaFade { background: linear-gradient(180deg, transparent 40%, rgba(13, 10, 8, 0.94) 100%); }
+  .body { align-items: flex-start; min-height: 210px; margin-top: -30px; padding: 0 24px 26px; text-align: left; justify-content: flex-start; }
+  .title { font-size: 25px; }
+  .text { font-size: 13.5px; line-height: 1.62; }
+}

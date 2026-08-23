@@ -29,7 +29,8 @@ export default function HeroMedia({ sourceRef }: HeroMediaProps) {
 
   // Решение о видео принимаем только в браузере: на сервере рендерится кадр
   useEffect(() => {
-    if (prefersReducedMotion() || wantsLightPage()) return;
+    const mobile = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+    if (prefersReducedMotion() || wantsLightPage() || mobile) return;
     setShowVideo(true);
   }, []);
 

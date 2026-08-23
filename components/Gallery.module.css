@@ -89,3 +89,14 @@
     padding: 20px;
   }
 }
+@media (max-width: 520px) {
+  .grid { gap: 18px; }
+  .card { border: 0; border-radius: 0; }
+  .card:nth-child(3n + 1) .figure { aspect-ratio: 4 / 5; }
+  .card:nth-child(3n + 2) .figure { aspect-ratio: 16 / 10; }
+  .card:nth-child(3n) .figure { aspect-ratio: 1 / 1; }
+  .card:nth-child(1) .image, .card:nth-child(4) .image { object-position: 50% 38%; }
+  .shade { background: linear-gradient(180deg, transparent 38%, rgba(8, 6, 5, 0.94) 100%); }
+  .caption { padding: 22px 18px; }
+  .caption h3 { font-size: 25px; }
+}

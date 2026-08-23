@@ -8,10 +8,6 @@ import styles from './MobileBar.module.css';
 export default function MobileBar() {
   return (
     <nav className={styles.bar} aria-label="Быстрые действия">
-      <button type="button" className={styles.item} onClick={() => scrollToId('schedule')}>
-        <CalendarIcon />
-        <span>Расписание</span>
-      </button>
 
       <a className={`${styles.item} ${styles.accent}`} href={contacts.phoneHref}>
         <PhoneIcon />
@@ -22,6 +18,11 @@ export default function MobileBar() {
         <RouteIcon />
         <span>Маршрут</span>
       </a>
+      <button type="button" className={styles.item} onClick={() => scrollToId('schedule')}>
+        <CalendarIcon />
+        <span>Расписание</span>
+      </button>
+
     </nav>
   );
 }
