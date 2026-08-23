@@ -28,7 +28,7 @@ export default function Footer() {
         </div>
 
         <nav className={styles.navCol} aria-label="Разделы сайта">
-          <h2 className={styles.colTitle}>Разделы</h2>
+          <p className={styles.colTitle}>Разделы</p>
           <ul>
             {nav.map((item) => (
               <li key={item.id}>
@@ -47,7 +47,7 @@ export default function Footer() {
         </nav>
 
         <div className={styles.contactCol}>
-          <h2 className={styles.colTitle}>Связь</h2>
+          <p className={styles.colTitle}>Связь</p>
           <a className={styles.phone} href={contacts.phoneHref}>
             {contacts.phone}
           </a>

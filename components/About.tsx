@@ -12,10 +12,12 @@ export default function About() {
             {about.eyebrow}
           </span>
 
-          <h2 className={styles.title} id="about-title" data-reveal>
+          <h2 className={styles.seoTitle} id="about-title" data-reveal>О бане «У Михалыча»</h2>
+
+          <p className={styles.title} data-reveal>
             <span className={styles.titleStrike}>{about.title[0]}</span>
             <span className={styles.titleMain}>{about.title[1]}</span>
-          </h2>
+          </p>
 
           <p className={styles.lead} data-reveal>
             {about.lead}

@@ -190,3 +190,23 @@
   .steamButton { display: none !important; }
   .status { margin-top: 16px; gap: 6px; font-size: 11.5px; }
 }
+.seoTitle {
+  max-width: 44ch;
+  margin-bottom: 14px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-bronze-2);
+}
+
+@media (max-width: 520px) {
+  .seoTitle {
+    max-width: 30ch;
+    margin-bottom: 12px;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+  }
+}

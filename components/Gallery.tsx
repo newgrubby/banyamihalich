@@ -46,7 +46,7 @@ export default function Gallery() {
         <header data-reveal>
           <span className="sectionEyebrow">Как у нас отдыхают</span>
           <h2 className="sectionTitle" id="gallery-title">
-            Банная атмосфера
+            Атмосфера бани «У Михалыча»
           </h2>
           <div className="ornament" aria-hidden="true">
             <svg viewBox="0 0 24 12" width="24" height="12" fill="none" stroke="currentColor" strokeWidth="1">

@@ -9,7 +9,7 @@ export default function Services() {
         <header data-reveal>
           <span className="sectionEyebrow">Услуги</span>
           <h2 className="sectionTitle" id="services-title">
-            Что ждёт вас у нас
+            Русская баня на дровах и банные услуги
           </h2>
           <div className="ornament" aria-hidden="true">
             <svg viewBox="0 0 24 12" width="24" height="12" fill="none" stroke="currentColor" strokeWidth="1">

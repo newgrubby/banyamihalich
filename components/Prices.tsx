@@ -14,7 +14,7 @@ export default function Prices() {
         <header data-reveal>
           <span className="sectionEyebrow">Цены</span>
           <h2 className="sectionTitle" id="prices-title">
-            {prices.headline}
+            Цены на посещение
           </h2>
           <div className="ornament" aria-hidden="true">
             <svg viewBox="0 0 24 12" width="24" height="12" fill="none" stroke="currentColor" strokeWidth="1">

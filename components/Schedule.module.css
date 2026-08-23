@@ -205,7 +205,7 @@
     color: var(--c-bronze-2);
   }
 
-  .mobileToday h3 {
+  .mobileKind {
     margin-top: 20px;
     font-family: var(--font-serif);
     font-size: clamp(30px, 9vw, 40px);

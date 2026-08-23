@@ -81,13 +81,15 @@ export default function Hero() {
 
       <div className={`shell ${styles.inner}`}>
         <div className={styles.copy} ref={copyRef}>
-          <h1 className={styles.title} id="hero-title">
+          <h1 className={styles.seoTitle} id="hero-title">{hero.seoTitle}</h1>
+
+          <p className={styles.title} aria-label={hero.titleLines.join(' ')}>
             {hero.titleLines.map((line) => (
               <span className={styles.titleLine} key={line}>
                 <span>{line}</span>
               </span>
             ))}
-          </h1>
+          </p>
 
           <div className={styles.rule} aria-hidden="true" />
 

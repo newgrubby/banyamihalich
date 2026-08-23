@@ -163,3 +163,13 @@
     align-items: stretch;
   }
 }
+.seoTitle {
+  max-width: 36ch;
+  margin-bottom: 12px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-bronze-2);
+}

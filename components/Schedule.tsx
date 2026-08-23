@@ -36,7 +36,7 @@ export default function Schedule() {
             <span className={styles.mobileKicker}>
               {selectedWeekday === todayWeekday ? 'Сегодня' : selectedDay.full}
             </span>
-            <h3>{kindLabel[selectedDay.kind]}</h3>
+            <p className={styles.mobileKind}>{kindLabel[selectedDay.kind]}</p>
             <p className={styles.mobileHours}>
               {selectedDay.openHour === null ? 'Закрыто' : selectedDay.hours}
             </p>

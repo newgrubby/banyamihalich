@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import { contacts, schedule, seo, site } from '@/lib/content';
+import { contacts, hero, schedule, seo, site } from '@/lib/content';
 import './globals.css';
 
 /*
@@ -109,10 +109,10 @@ function pad(value: number): string {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'HealthAndBeautyBusiness',
-  additionalType: 'https://schema.org/DaySpa',
   name: site.legalName,
   alternateName: site.shortName,
   description: seo.description,
+  slogan: hero.titleLines.join(' '),
   url: site.url,
   image: `${site.url}/og.jpg`,
   telephone: contacts.phoneRaw,

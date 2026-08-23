@@ -147,3 +147,20 @@
   .pointText { font-size: 14px; }
   .quote { margin-top: 34px; text-align: left; font-size: 26px; line-height: 1.3; }
 }
+.seoTitle {
+  margin-bottom: 14px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-bronze-2);
+}
+
+@media (max-width: 520px) {
+  .seoTitle {
+    margin-bottom: 12px;
+    font-size: 9px;
+  }
+}

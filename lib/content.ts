@@ -15,7 +15,7 @@
  * лишний слэш в конце.
  */
 const siteUrl = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://banya-mihalycha.ru',
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://баниумихалыча.рф',
 ).origin;
 
 export const site = {
@@ -57,6 +57,7 @@ export const mapEmbedUrl =
   `&z=17&pt=${contacts.coords.lon},${contacts.coords.lat},pm2rdm&scroll=false`;
 
 export const hero = {
+  seoTitle: 'Баня «У Михалыча» в Павловском Посаде',
   titleLines: ['От души.', 'С веничком.', 'По-русски.'] as const,
   description:
     'Общественная баня с дровяной печью-каменкой в Павловском Посаде. Настоящий русский пар, веник, купель и отдых без спешки.',
@@ -172,13 +173,13 @@ export const schedule: ScheduleDay[] = [
 
 export const steamSchedule = {
   eyebrow: 'ПТ · СБ · ВС',
-  title: 'Расписание пара',
-  text: 'По пятницам, субботам и воскресеньям проводим организованные парения с банными травами и ароматными добавками собственного приготовления.',
+  title: 'Организованный пар с банными травами',
+  text: 'В Павловском Посаде по пятницам, субботам и воскресеньям проводим организованный пар с банными травами и ароматными добавками собственного приготовления.',
   note: 'Каждый пар — со своим характером, травами и настроением.',
   cta: 'Смотреть расписание в VK',
   href: contacts.vk,
   image: '/photos/steam-schedule.webp',
-  imageAlt: 'Банщик с пучками банных трав для организованного пара в бане Павловского Посада',
+  imageAlt: 'Организованный пар с банными травами в бане «У Михалыча» в Павловском Посаде',
 } as const;
 
 

@@ -18,9 +18,9 @@ export default function Contacts() {
               Контакты
             </span>
 
-            <h2 className={styles.title} id="contacts-title">
-              Иди ты в баню!
-            </h2>
+            <h2 className={styles.seoTitle} id="contacts-title">Контакты и адрес бани «У Михалыча»</h2>
+
+            <p className={styles.title}>Иди ты в баню!</p>
 
             <ul className={styles.list}>
               <li>
