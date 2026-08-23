@@ -167,9 +167,12 @@
 .menu {
   position: fixed;
   inset: var(--header-h) 0 0;
-  background: rgba(9, 7, 6, 0.97);
-  backdrop-filter: blur(14px);
+  background: #0b0907;
+  backdrop-filter: none;
   padding: 32px var(--gutter) 48px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
   gap: 8px;

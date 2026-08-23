@@ -391,3 +391,17 @@ address {
   .btn { min-height: 54px; padding-inline: 20px; }
   [data-reveal] { will-change: auto; }
 }
+/* System state for the iOS-safe mobile menu overlay. */
+html.mobile-menu-open,
+html.mobile-menu-open body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.mobile-menu-open #mobile-actions {
+  display: none;
+}
+
+html.mobile-menu-open header {
+  background: #0b0907;
+}

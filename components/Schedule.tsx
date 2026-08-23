@@ -31,7 +31,6 @@ export default function Schedule() {
           </div>
         </header>
 
-        <ol className={styles.grid} data-reveal>
         <div className={styles.mobileSchedule} data-reveal>
           <article className={styles.mobileToday} aria-live="polite">
             <span className={styles.mobileKicker}>
@@ -58,12 +57,13 @@ export default function Schedule() {
                 onClick={() => setSelectedWeekday(day.weekday)}
               >
                 <span>{day.short}</span>
-                {day.weekday === todayWeekday && <small>сегодня</small>}
+                {day.weekday === todayWeekday && <i aria-hidden="true" />}
               </button>
             ))}
           </div>
         </div>
 
+        <ol className={styles.grid} data-reveal>
           {schedule.map((day) => {
             const isToday = todayWeekday === day.weekday;
             const closed = day.openHour === null;

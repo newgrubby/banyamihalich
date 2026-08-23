@@ -280,3 +280,35 @@
     display: none;
   }
 }
+@media (max-width: 720px) {
+  .mobileSchedule { margin-top: 26px; }
+  .mobileToday { min-height: 214px; padding: 26px 24px; }
+  .daySelector {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+    margin: 12px 0 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .dayPill {
+    position: relative;
+    min-width: 0;
+    min-height: 50px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+  }
+  .dayPill i {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--c-bronze-2);
+    transform: translateX(-50%);
+  }
+}

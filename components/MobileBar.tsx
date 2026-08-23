@@ -7,7 +7,7 @@ import styles from './MobileBar.module.css';
 
 export default function MobileBar() {
   return (
-    <nav className={styles.bar} aria-label="Быстрые действия">
+    <nav className={styles.bar} id="mobile-actions" aria-label="Быстрые действия">
 
       <a className={`${styles.item} ${styles.accent}`} href={contacts.phoneHref}>
         <PhoneIcon />

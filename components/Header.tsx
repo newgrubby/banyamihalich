@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { contacts, nav, site } from '@/lib/content';
 import { scrollToId } from '@/lib/motion';
 import { BanyaMark, CloseIcon, MenuIcon, PhoneIcon } from './Icons';
@@ -10,6 +10,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>('');
+  const lockedScrollY = useRef(0);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -41,16 +42,39 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return;
+
+    const root = document.documentElement;
+    const body = document.body;
+    const inertTargets = Array.from(document.querySelectorAll<HTMLElement>('main, footer'));
+    lockedScrollY.current = window.scrollY;
+
+    root.classList.add('mobile-menu-open');
+    body.style.position = 'fixed';
+    body.style.top = `-${lockedScrollY.current}px`;
+    body.style.width = '100%';
+    body.style.overflow = 'hidden';
+    inertTargets.forEach((element) => {
+      element.inert = true;
+    });
+
     return () => {
-      document.body.style.overflow = '';
+      root.classList.remove('mobile-menu-open');
+      body.style.position = '';
+      body.style.top = '';
+      body.style.width = '';
+      body.style.overflow = '';
+      inertTargets.forEach((element) => {
+        element.inert = false;
+      });
+      window.scrollTo(0, lockedScrollY.current);
     };
   }, [open]);
 
   const go = useCallback((event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     event.preventDefault();
     setOpen(false);
-    scrollToId(id);
+    window.setTimeout(() => scrollToId(id), 0);
   }, []);
 
   return (
@@ -62,7 +86,7 @@ export default function Header() {
           onClick={(event) => {
             event.preventDefault();
             setOpen(false);
-            scrollToId('top');
+            window.setTimeout(() => scrollToId('top'), 0);
           }}
           aria-label={`${site.name} — наверх`}
         >
