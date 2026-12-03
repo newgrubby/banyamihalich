@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import { contacts, hero, schedule, seo, site } from '@/lib/content';
+import { contacts, hero, prices, schedule, seo, site } from '@/lib/content';
 import './globals.css';
 
 /*
@@ -116,7 +116,7 @@ const jsonLd = {
   url: site.url,
   image: `${site.url}/og.jpg`,
   telephone: contacts.phoneRaw,
-  priceRange: '600–800 ₽',
+  priceRange: prices.range,
   currenciesAccepted: 'RUB',
   paymentAccepted: 'Наличные',
   address: {
@@ -142,20 +142,12 @@ const jsonLd = {
       opens: pad(day.openHour as number),
       closes: pad(day.closeHour as number),
     })),
-  makesOffer: [
-    {
-      '@type': 'Offer',
-      name: 'Общий билет',
-      price: '800',
-      priceCurrency: 'RUB',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Льготный билет',
-      price: '600',
-      priceCurrency: 'RUB',
-    },
-  ],
+  makesOffer: prices.items.map((item) => ({
+    '@type': 'Offer',
+    name: item.title,
+    price: item.value,
+    priceCurrency: 'RUB',
+  })),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
