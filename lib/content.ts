@@ -188,7 +188,7 @@ export const steamSchedule = {
 /* ------------------------------------------------------------------ */
 
 const fullTicketPrice = '1000';
-const reducedTicketPrice = '600';
+const reducedTicketPrice = '800';
 
 export const prices = {
   headline: 'Один билет — отдых до закрытия',
